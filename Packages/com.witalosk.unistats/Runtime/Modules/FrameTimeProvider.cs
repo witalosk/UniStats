@@ -14,14 +14,14 @@ namespace UniStats
         private ProfilerRecorder _mainThreadFrameTimeRecorder;
         private ProfilerRecorder _gpuFrameTimeRecorder;
 
-        private void Start()
+        private void OnEnable()
         {
             _totalCpuFrameTimeRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "CPU Total Frame Time");
             _mainThreadFrameTimeRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "CPU Main Thread Frame Time");
             _gpuFrameTimeRecorder = ProfilerRecorder.StartNew(ProfilerCategory.Render, "GPU Frame Time");
         }
         
-        private void OnDestroy()
+        private void OnDisable()
         {
             _totalCpuFrameTimeRecorder.Dispose();
             _mainThreadFrameTimeRecorder.Dispose();
